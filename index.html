@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Zakaria Architecture — Architectural design, planning, 3D modeling, visualization and interior design."
+    >
+
+    <title>ZAKARIA — Architecture & Design</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           DESIGN SYSTEM
+        ====================================================== */
+
+        :root {
+
+            --charcoal: #181917;
+
+            --black: #101110;
+
+            --concrete: #777872;
+
+            --concrete-dark: #4c4d48;
+
+            --off-white: #eeece5;
+
+            --warm-white: #f7f5ef;
+
+            --bronze: #9a7e5d;
+
+            --sage: #7d8878;
+
+            --border: rgba(24, 25, 23, 0.16);
+
+            --container: 1440px;
+
+            --gutter: clamp(1.25rem, 4vw, 4rem);
+
+            --display-font:
+                "Cormorant Garamond",
+                Georgia,
+                serif;
+
+            --body-font:
+                "Inter",
+                Arial,
+                sans-serif;
+
+            --transition:
+                500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            background: var(--warm-white);
+
+            color: var(--charcoal);
+
+            font-family: var(--body-font);
+
+            line-height: 1.6;
+
+            overflow-x: hidden;
+        }
+
+
+        img {
+            display: block;
+
+            width: 100%;
+        }
+
+
+        a {
+            color: inherit;
+
+            text-decoration: none;
+        }
+
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+
+        ::selection {
+            background: var(--charcoal);
+
+            color: var(--off-white);
+        }
+
+
+        /* =====================================================
+           TYPOGRAPHY
+        ====================================================== */
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--display-font);
+
+            font-weight: 400;
+
+            line-height: 0.95;
+        }
+
+
+        .eyebrow {
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.75rem;
+
+            color: var(--concrete-dark);
+
+            font-size: 0.65rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.16em;
+
+            text-transform: uppercase;
+        }
+
+
+        .eyebrow::before {
+            content: "";
+
+            width: 25px;
+
+            height: 1px;
+
+            background: currentColor;
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ====================================================== */
+
+        .container {
+            width:
+                min(
+                    calc(100% - (var(--gutter) * 2)),
+                    var(--container)
+                );
+
+            margin-inline: auto;
+        }
+
+
+        .section {
+            padding-block:
+                clamp(5rem, 10vw, 11rem);
+        }
+
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
+
+        .site-header {
+            position: fixed;
+
+            z-index: 1000;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            padding:
+                1.25rem
+                var(--gutter);
+
+            background:
+                rgba(247, 245, 239, 0.96);
+
+            color: var(--charcoal);
+
+            border-bottom:
+                1px solid
+                rgba(24, 25, 23, 0.1);
+
+            backdrop-filter:
+                blur(12px);
+        }
+
+
+        .nav {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            max-width: var(--container);
+
+            margin-inline: auto;
+        }
+
+
+        .logo {
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.2em;
+
+            text-transform: uppercase;
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap:
+                clamp(1.5rem, 3vw, 3rem);
+
+            list-style: none;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            font-size: 0.68rem;
+
+            font-weight: 500;
+
+            letter-spacing: 0.12em;
+
+            text-transform: uppercase;
+        }
+
+
+        .nav-links a::after {
+            position: absolute;
+
+            content: "";
+
+            left: 0;
+
+            bottom: -5px;
+
+            width: 100%;
+
+            height: 1px;
+
+            background: currentColor;
+
+            transform:
+                scaleX(0);
+
+            transform-origin: right;
+
+            transition:
+                transform 300ms ease;
+        }
+
+
+        .nav-links a:hover::after {
+            transform:
+                scaleX(1);
+
+            transform-origin: left;
+        }
+
+
+        .menu-toggle {
+            display: none;
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+        }
+
+
+        .menu-toggle span {
+            display: block;
+
+            width: 25px;
+
+            height: 1px;
+
+            margin: 5px 0;
+
+            background: var(--charcoal);
+        }
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
+
+        .hero {
+            position: relative;
+
+            min-height: 100svh;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            isolation: isolate;
+
+            overflow: hidden;
+
+            color: var(--off-white);
+
+            background: var(--charcoal);
+        }
+
+
+        .hero-image {
+            position: absolute;
+
+            z-index: -2;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            animation:
+                heroReveal
+                1.5s
+                cubic-bezier(0.22, 1, 0.36, 1)
+                both;
+        }
+
+
+        .hero::after {
+            position: absolute;
+
+            z-index: -1;
+
+            content: "";
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(0, 0, 0, 0.25),
+                    rgba(0, 0, 0, 0.05) 45%,
+                    rgba(0, 0, 0, 0.75)
+                );
+        }
+
+
+        .hero-content {
+            width:
+                min(
+                    calc(100% - (var(--gutter) * 2)),
+                    var(--container)
+                );
+
+            margin-inline: auto;
+
+            padding-bottom:
+                clamp(5rem, 12vh, 9rem);
+        }
+
+
+        .hero-kicker {
+            margin-bottom: 1.5rem;
+
+            color:
+                rgba(238, 236, 229, 0.75);
+
+            font-size: 0.68rem;
+
+            letter-spacing: 0.18em;
+
+            text-transform: uppercase;
+        }
+
+
+        .hero-title {
+            max-width: 1100px;
+
+            font-size:
+                clamp(4.2rem, 11vw, 11rem);
+
+            letter-spacing: -0.045em;
+        }
+
+
+        .hero-title em {
+            font-style: italic;
+        }
+
+
+        .scroll-indicator {
+            position: absolute;
+
+            right: var(--gutter);
+
+            bottom: 2rem;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.75rem;
+
+            font-size: 0.6rem;
+
+            letter-spacing: 0.14em;
+
+            text-transform: uppercase;
+
+            transform:
+                rotate(90deg)
+                translateX(100%);
+
+            transform-origin: right center;
+        }
+
+
+        .scroll-indicator span {
+            width: 50px;
+
+            height: 1px;
+
+            background: currentColor;
+        }
+
+
+        /* =====================================================
+           INTRO
+        ====================================================== */
+
+        .intro {
+            background: var(--warm-white);
+        }
+
+
+        .intro-grid {
+            display: grid;
+
+            grid-template-columns:
+                0.6fr 1.4fr;
+
+            gap:
+                clamp(3rem, 8vw, 10rem);
+
+            align-items: start;
+        }
+
+
+        .intro-title {
+            max-width: 1000px;
+
+            font-size:
+                clamp(3rem, 7vw, 7rem);
+
+            letter-spacing: -0.045em;
+        }
+
+
+        .intro-title em {
+            font-style: italic;
+
+            color: var(--bronze);
+        }
+
+
+        .intro-text {
+            max-width: 650px;
+
+            margin-top: 2rem;
+
+            color: var(--concrete-dark);
+
+            font-size: 1rem;
+        }
+
+
+        /* =====================================================
+           SERVICES
+        ====================================================== */
+
+        .services {
+            background: var(--off-white);
+
+            border-top:
+                1px solid
+                var(--border);
+
+            border-bottom:
+                1px solid
+                var(--border);
+        }
+
+
+        .services-heading {
+            display: grid;
+
+            grid-template-columns:
+                0.6fr 1.4fr;
+
+            gap:
+                clamp(3rem, 8vw, 10rem);
+
+            margin-bottom:
+                clamp(4rem, 8vw, 8rem);
+        }
+
+
+        .services-title {
+            max-width: 850px;
+
+            font-size:
+                clamp(3rem, 7vw, 7rem);
+
+            letter-spacing: -0.045em;
+        }
+
+
+        .services-list {
+            border-top:
+                1px solid
+                var(--border);
+        }
+
+
+        .service {
+            display: grid;
+
+            grid-template-columns:
+                80px 1fr 1.2fr 50px;
+
+            gap: 2rem;
+
+            align-items: center;
+
+            padding:
+                2rem 0;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            transition:
+                padding 400ms ease,
+                background 400ms ease;
+        }
+
+
+        .service:hover {
+            padding-left: 1.5rem;
+
+            padding-right: 1.5rem;
+
+            background:
+                rgba(154, 126, 93, 0.06);
+        }
+
+
+        .service-number {
+            color: var(--bronze);
+
+            font-size: 0.7rem;
+
+            letter-spacing: 0.1em;
+        }
+
+
+        .service-name {
+            font-size:
+                clamp(1.8rem, 3vw, 3.2rem);
+
+            letter-spacing: -0.025em;
+        }
+
+
+        .service-description {
+            max-width: 500px;
+
+            color: var(--concrete-dark);
+
+            font-size: 0.85rem;
+        }
+
+
+        .service-arrow {
+            justify-self: end;
+
+            font-size: 1.5rem;
+
+            transition:
+                transform 300ms ease;
+        }
+
+
+        .service:hover .service-arrow {
+            transform:
+                translateX(5px);
+        }
+
+
+        /* =====================================================
+           PROJECTS
+        ====================================================== */
+
+        .projects {
+            background: var(--warm-white);
+        }
+
+
+        .section-heading {
+            display: grid;
+
+            grid-template-columns:
+                1fr 2fr;
+
+            gap: 2rem;
+
+            align-items: end;
+
+            margin-bottom:
+                clamp(3rem, 7vw, 7rem);
+        }
+
+
+        .section-title {
+            max-width: 800px;
+
+            font-size:
+                clamp(3rem, 7vw, 7rem);
+
+            letter-spacing: -0.045em;
+        }
+
+
+        .section-intro {
+            max-width: 400px;
+
+            margin-top: 2rem;
+
+            color: var(--concrete-dark);
+
+            font-size: 0.9rem;
+        }
+
+
+        .project-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                clamp(1rem, 2vw, 2rem);
+
+            align-items: start;
+        }
+
+
+        .project-card {
+            position: relative;
+
+            overflow: hidden;
+
+            background: var(--concrete);
+        }
+
+
+        .project-card:nth-child(2) {
+            margin-top:
+                clamp(4rem, 12vw, 12rem);
+        }
+
+
+        .project-card:nth-child(3) {
+            margin-top:
+                clamp(1rem, 5vw, 5rem);
+        }
+
+
+        .project-card:nth-child(5) {
+            margin-top:
+                clamp(2rem, 8vw, 8rem);
+        }
+
+
+        .project-image-wrapper {
+            position: relative;
+
+            aspect-ratio: 4 / 5;
+
+            overflow: hidden;
+        }
+
+
+        .project-image {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform var(--transition);
+        }
+
+
+        .project-overlay {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-end;
+
+            padding: 1.5rem;
+
+            color: var(--off-white);
+
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent 40%,
+                    rgba(0, 0, 0, 0.8)
+                );
+
+            opacity: 0;
+
+            transition:
+                opacity var(--transition);
+        }
+
+
+        .project-card:hover
+        .project-image {
+            transform:
+                scale(1.06);
+        }
+
+
+        .project-card:hover
+        .project-overlay {
+            opacity: 1;
+        }
+
+
+        .project-name {
+            margin-bottom: 0.5rem;
+
+            font-size:
+                clamp(1.6rem, 3vw, 2.5rem);
+        }
+
+
+        .project-meta {
+            display: flex;
+
+            gap: 1.5rem;
+
+            color:
+                rgba(238, 236, 229, 0.75);
+
+            font-size: 0.65rem;
+
+            letter-spacing: 0.08em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =====================================================
+           PROFILE
+        ====================================================== */
+
+        .profile {
+            background: var(--charcoal);
+
+            color: var(--off-white);
+        }
+
+
+        .profile-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.35fr 0.65fr;
+
+            gap:
+                clamp(3rem, 10vw, 12rem);
+
+            align-items: center;
+        }
+
+
+        .profile-title {
+            max-width: 900px;
+
+            margin-top: 2rem;
+
+            font-size:
+                clamp(3rem, 6.8vw, 7rem);
+
+            letter-spacing: -0.045em;
+        }
+
+
+        .profile-title em {
+            color: var(--bronze);
+
+            font-style: italic;
+        }
+
+
+        .profile-description {
+            max-width: 550px;
+
+            margin-top: 3rem;
+
+            color:
+                rgba(238, 236, 229, 0.65);
+
+            font-size: 1rem;
+        }
+
+
+        .profile-link {
+            display: inline-flex;
+
+            margin-top: 2rem;
+
+            padding-bottom: 0.5rem;
+
+            border-bottom:
+                1px solid
+                rgba(238, 236, 229, 0.5);
+
+            font-size: 0.65rem;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+
+        .architecture-image {
+            position: relative;
+
+            aspect-ratio: 3 / 4;
+
+            overflow: hidden;
+
+            background:
+                var(--concrete-dark);
+        }
+
+
+        .architecture-image img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform 700ms ease;
+        }
+
+
+        .architecture-image:hover img {
+            transform:
+                scale(1.04);
+        }
+
+
+        .image-label {
+            position: absolute;
+
+            right: 1rem;
+
+            bottom: 1rem;
+
+            color: var(--off-white);
+
+            font-size: 0.6rem;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =====================================================
+           CONTACT
+        ====================================================== */
+
+        .contact {
+            background: var(--off-white);
+        }
+
+
+        .contact-title {
+            max-width: 1000px;
+
+            margin-top: 2rem;
+
+            font-size:
+                clamp(4rem, 10vw, 10rem);
+
+            letter-spacing: -0.055em;
+        }
+
+
+        .contact-title em {
+            color: var(--bronze);
+
+            font-style: italic;
+        }
+
+
+        .contact-content {
+            display: grid;
+
+            grid-template-columns:
+                0.7fr 1.3fr;
+
+            gap:
+                clamp(4rem, 10vw, 10rem);
+
+            margin-top:
+                clamp(5rem, 10vw, 10rem);
+
+            padding-top: 2rem;
+
+            border-top:
+                1px solid
+                var(--border);
+        }
+
+
+        /* =====================================================
+           CONTACT INFORMATION
+        ====================================================== */
+
+        .contact-information {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 3rem;
+        }
+
+
+        .contact-column h3 {
+            margin-bottom: 1rem;
+
+            font-family:
+                var(--body-font);
+
+            font-size: 0.62rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+
+        .contact-column a {
+            display: block;
+
+            width: fit-content;
+
+            margin-bottom: 0.5rem;
+
+            color: var(--concrete-dark);
+
+            font-size: 0.9rem;
+
+            transition:
+                color 300ms ease;
+        }
+
+
+        .contact-column a:hover {
+            color: var(--bronze);
+        }
+
+
+        /* =====================================================
+           FORM
+        ====================================================== */
+
+        .contact-form {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 2rem;
+        }
+
+
+        .form-field {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.7rem;
+        }
+
+
+        .form-field label {
+            font-size: 0.62rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+
+            padding: 1rem 0;
+
+            border: none;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            outline: none;
+
+            background: transparent;
+
+            color: var(--charcoal);
+
+            font-family:
+                var(--body-font);
+
+            font-size: 0.9rem;
+
+            border-radius: 0;
+
+            resize: vertical;
+        }
+
+
+        .form-field input::placeholder,
+        .form-field textarea::placeholder {
+            color: var(--concrete);
+        }
+
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-bottom-color:
+                var(--charcoal);
+        }
+
+
+        .form-submit {
+            align-self: flex-start;
+
+            padding:
+                1rem 1.5rem;
+
+            border:
+                1px solid
+                var(--charcoal);
+
+            background:
+                var(--charcoal);
+
+            color:
+                var(--off-white);
+
+            cursor: pointer;
+
+            font-size: 0.65rem;
+
+            letter-spacing: 0.12em;
+
+            text-transform: uppercase;
+
+            transition:
+                background 300ms ease,
+                color 300ms ease;
+        }
+
+
+        .form-submit:hover {
+            background:
+                transparent;
+
+            color:
+                var(--charcoal);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+            padding:
+                1.5rem
+                var(--gutter);
+
+            background:
+                var(--black);
+
+            color:
+                rgba(
+                    238,
+                    236,
+                    229,
+                    0.55
+                );
+        }
+
+
+        .footer-inner {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            gap: 1rem;
+
+            max-width:
+                var(--container);
+
+            margin-inline: auto;
+
+            font-size: 0.6rem;
+
+            letter-spacing: 0.1em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =====================================================
+           ANIMATIONS
+        ====================================================== */
+
+        .reveal {
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            animation:
+                reveal linear both;
+
+            animation-timeline: view();
+
+            animation-range:
+                entry 10%
+                cover 30%;
+        }
+
+
+        @keyframes reveal {
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes heroReveal {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    scale(1.04);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        /* =====================================================
+           TABLET
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .intro-grid,
+            .services-heading {
+                grid-template-columns: 1fr;
+            }
+
+
+            .section-heading {
+                grid-template-columns: 1fr;
+            }
+
+
+            .project-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .project-card:nth-child(n) {
+                margin-top: 0;
+            }
+
+
+            .project-card:nth-child(2),
+            .project-card:nth-child(4),
+            .project-card:nth-child(6) {
+                transform:
+                    translateY(5rem);
+            }
+
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .architecture-image {
+                max-width: 500px;
+
+                margin-left: auto;
+            }
+
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+
+            .service {
+                grid-template-columns:
+                    60px 1fr 1fr 30px;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 650px) {
+
+            :root {
+                --gutter: 1.25rem;
+            }
+
+
+            .site-header {
+                padding-block: 1.1rem;
+            }
+
+
+            .menu-toggle {
+                display: block;
+
+                position: relative;
+
+                z-index: 1001;
+            }
+
+
+            .nav-links {
+                position: fixed;
+
+                inset: 0;
+
+                display: flex;
+
+                flex-direction: column;
+
+                justify-content: center;
+
+                align-items: flex-start;
+
+                gap: 1.5rem;
+
+                padding:
+                    5rem
+                    var(--gutter);
+
+                background:
+                    var(--warm-white);
+
+                opacity: 0;
+
+                visibility: hidden;
+
+                transform:
+                    translateY(-10px);
+
+                transition:
+                    opacity 300ms ease,
+                    visibility 300ms ease,
+                    transform 300ms ease;
+            }
+
+
+            .nav-links.open {
+                opacity: 1;
+
+                visibility: visible;
+
+                transform:
+                    translateY(0);
+            }
+
+
+            .nav-links a {
+                font-family:
+                    var(--display-font);
+
+                font-size: 3rem;
+
+                letter-spacing: -0.02em;
+
+                text-transform: none;
+            }
+
+
+            .hero-content {
+                padding-bottom: 5rem;
+            }
+
+
+            .hero-title {
+                font-size:
+                    clamp(
+                        3.5rem,
+                        17vw,
+                        6rem
+                    );
+            }
+
+
+            .scroll-indicator {
+                display: none;
+            }
+
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .project-card:nth-child(n) {
+                margin-top: 0;
+
+                transform: none;
+            }
+
+
+            .project-overlay {
+                opacity: 1;
+            }
+
+
+            .architecture-image {
+                max-width: 100%;
+            }
+
+
+            .service {
+                grid-template-columns:
+                    40px 1fr 30px;
+
+                gap: 1rem;
+            }
+
+
+            .service-description {
+                display: none;
+            }
+
+
+            .service:hover {
+                padding-left: 0.75rem;
+
+                padding-right: 0.75rem;
+            }
+
+
+            .contact-information {
+                display: grid;
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap: 2.5rem;
+            }
+
+
+            .footer-inner {
+                flex-direction: column;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .contact-information {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ====================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+
+            *,
+            *::before,
+            *::after {
+                animation-duration:
+                    0.01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="site-header">
+
+        <nav class="nav">
+
+            <a
+                href="#home"
+                class="logo"
+            >
+                ZAKARIA
+            </a>
+
+
+            <button
+                class="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+
+                <span></span>
+
+                <span></span>
+
+            </button>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">
+                        Home
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#services">
+                        Services
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#projects">
+                        Projects
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#profile">
+                        Profile
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#contact">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section
+            class="hero"
+            id="home"
+        >
+
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90"
+                alt="Minimalist contemporary architectural interior"
+            >
+
+
+            <div class="hero-content">
+
+                <p class="hero-kicker">
+                    Architecture / Planning / Design
+                </p>
+
+
+                <h1 class="hero-title">
+
+                    Spaces<br>
+
+                    with
+                    <em>purpose.</em>
+
+                </h1>
+
+            </div>
+
+
+            <div class="scroll-indicator">
+
+                Scroll to explore
+
+                <span></span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INTRODUCTION
+        ================================================== -->
+
+        <section class="intro section">
+
+            <div class="container">
+
+                <div class="intro-grid reveal">
+
+
+                    <div>
+
+                        <p class="eyebrow">
+                            About the practice
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="intro-title">
+
+                            Thoughtful
+                            <em>architecture</em>
+                            shaped around
+                            people and place.
+
+                        </h2>
+
+
+                        <p class="intro-text">
+
+                            ZAKARIA is an architecture and
+                            design practice focused on creating
+                            functional, refined and enduring
+                            spaces.
+
+                            From the first concept to the final
+                            visualisation, every project is
+                            approached with attention to
+                            proportion, material, light and
+                            context.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SERVICES
+        ================================================== -->
+
+        <section
+            class="services section"
+            id="services"
+        >
+
+            <div class="container">
+
+
+                <div class="services-heading reveal">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            What we do
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="services-title">
+
+                            From concept<br>
+
+                            to
+                            <em>reality.</em>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="services-list">
+
+
+                    <!-- SERVICE 01 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            01
+                        </span>
+
+
+                        <h3 class="service-name">
+                            Architectural Design
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Complete architectural design
+                            solutions for residential,
+                            commercial and other building
+                            projects, developed around your
+                            requirements, site and budget.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 02 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            02
+                        </span>
+
+
+                        <h3 class="service-name">
+                            Architectural Plans
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Detailed floor plans, elevations,
+                            sections and architectural drawings
+                            prepared to communicate the design
+                            clearly and support construction.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 03 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            03
+                        </span>
+
+
+                        <h3 class="service-name">
+                            3D Modeling
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Detailed three-dimensional models
+                            that allow you to understand the
+                            building, spaces, proportions and
+                            materials before construction.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 04 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            04
+                        </span>
+
+
+                        <h3 class="service-name">
+                            3D Visualization
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            High-quality architectural
+                            renders and visual presentations
+                            that bring proposed spaces to life
+                            before they are built.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 05 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            05
+                        </span>
+
+
+                        <h3 class="service-name">
+                            Interior Design
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Interior concepts focused on
+                            materials, furniture, lighting,
+                            spatial arrangement and creating
+                            cohesive interior environments.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 06 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            06
+                        </span>
+
+
+                        <h3 class="service-name">
+                            Site Planning
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Thoughtful planning of buildings,
+                            circulation, outdoor areas and
+                            relationships between architecture
+                            and its surrounding site.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 07 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            07
+                        </span>
+
+
+                        <h3 class="service-name">
+                            Renovation & Remodeling
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Reimagining existing buildings and
+                            interiors through carefully planned
+                            alterations, extensions and
+                            modernisation.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 08 -->
+
+                    <div class="service reveal">
+
+                        <span class="service-number">
+                            08
+                        </span>
+
+
+                        <h3 class="service-name">
+                            Design Consultation
+                        </h3>
+
+
+                        <p class="service-description">
+
+                            Professional guidance for clients
+                            who need assistance with design
+                            direction, project planning,
+                            materials or architectural decisions.
+
+                        </p>
+
+
+                        <span class="service-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PROJECTS
+        ================================================== -->
+
+        <section
+            class="projects section"
+            id="projects"
+        >
+
+            <div class="container">
+
+
+                <div class="section-heading reveal">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            Selected work
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="section-title">
+
+                            Architecture<br>
+
+                            without excess.
+
+                        </h2>
+
+
+                        <p class="section-intro">
+
+                            A selection of spaces shaped by
+                            light, material, proportion and a
+                            quiet relationship with their
+                            surroundings.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="project-grid">
+
+
+                    <!-- PROJECT 01 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image-wrapper">
+
+                            <img
+                                class="project-image"
+                                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+                                alt="Modern concrete residence"
+                                loading="lazy"
+                            >
+
+
+                            <div class="project-overlay">
+
+                                <h3 class="project-name">
+                                    Casa Forma
+                                </h3>
+
+
+                                <div class="project-meta">
+
+                                    <span>
+                                        Nairobi
+                                    </span>
+
+                                    <span>
+                                        2025
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 02 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image-wrapper">
+
+                            <img
+                                class="project-image"
+                                src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1400&q=85"
+                                alt="Minimalist architectural living space"
+                                loading="lazy"
+                            >
+
+
+                            <div class="project-overlay">
+
+                                <h3 class="project-name">
+                                    North House
+                                </h3>
+
+
+                                <div class="project-meta">
+
+                                    <span>
+                                        Copenhagen
+                                    </span>
+
+                                    <span>
+                                        2024
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 03 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image-wrapper">
+
+                            <img
+                                class="project-image"
+                                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
+                                alt="Contemporary concrete interior"
+                                loading="lazy"
+                            >
+
+
+                            <div class="project-overlay">
+
+                                <h3 class="project-name">
+                                    Monument House
+                                </h3>
+
+
+                                <div class="project-meta">
+
+                                    <span>
+                                        Oslo
+                                    </span>
+
+                                    <span>
+                                        2023
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 04 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image-wrapper">
+
+                            <img
+                                class="project-image"
+                                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                                alt="Luxury minimalist interior"
+                                loading="lazy"
+                            >
+
+
+                            <div class="project-overlay">
+
+                                <h3 class="project-name">
+                                    Still House
+                                </h3>
+
+
+                                <div class="project-meta">
+
+                                    <span>
+                                        Kyoto
+                                    </span>
+
+                                    <span>
+                                        2022
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 05 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image-wrapper">
+
+                            <img
+                                class="project-image"
+                                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"
+                                alt="Contemporary residential architecture"
+                                loading="lazy"
+                            >
+
+
+                            <div class="project-overlay">
+
+                                <h3 class="project-name">
+                                    Concrete Garden
+                                </h3>
+
+
+                                <div class="project-meta">
+
+                                    <span>
+                                        Nairobi
+                                    </span>
+
+                                    <span>
+                                        2024
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 06 -->
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image-wrapper">
+
+                            <img
+                                class="project-image"
+                                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+                                alt="Modern architectural residence"
+                                loading="lazy"
+                            >
+
+
+                            <div class="project-overlay">
+
+                                <h3 class="project-name">
+                                    Casa Quiet
+                                </h3>
+
+
+                                <div class="project-meta">
+
+                                    <span>
+                                        Nairobi
+                                    </span>
+
+                                    <span>
+                                        2026
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PROFILE
+        ================================================== -->
+
+        <section
+            class="profile section"
+            id="profile"
+        >
+
+            <div class="container">
+
+
+                <div class="profile-grid">
+
+
+                    <div class="reveal">
+
+                        <p class="eyebrow">
+                            The practice
+                        </p>
+
+
+                        <h2 class="profile-title">
+
+                            Creating
+                            <em>spatial poetry</em>
+                            through material,
+                            light and restraint.
+
+                        </h2>
+
+
+                        <p class="profile-description">
+
+                            ZAKARIA is an architecture and
+                            spatial design practice focused on
+                            creating functional, refined and
+                            enduring spaces.
+
+                        </p>
+
+
+                        <p class="profile-description">
+
+                            Our approach begins with understanding
+                            the client's needs, the character of
+                            the site and the possibilities within
+                            the space.
+
+                            From architectural plans and 3D models
+                            to visualisation and design development,
+                            every stage is considered as part of
+                            one coherent design process.
+
+                        </p>
+
+
+                        <a
+                            href="#contact"
+                            class="profile-link"
+                        >
+                            Start a conversation →
+                        </a>
+
+                    </div>
+
+
+
+                    <div
+                        class="architecture-image reveal"
+                    >
+
+                        <img
+                            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=90"
+                            alt="Contemporary minimalist architecture"
+                            loading="lazy"
+                        >
+
+
+                        <span class="image-label">
+
+                            Material / Space / Light
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTACT
+        ================================================== -->
+
+        <section
+            class="contact section"
+            id="contact"
+        >
+
+            <div class="container">
+
+
+                <div class="reveal">
+
+                    <p class="eyebrow">
+                        Contact
+                    </p>
+
+
+                    <h2 class="contact-title">
+
+                        Let's create<br>
+
+                        something
+                        <em>lasting.</em>
+
+                    </h2>
+
+                </div>
+
+
+
+                <div class="contact-content">
+
+
+                    <!-- CONTACT DETAILS -->
+
+                    <div
+                        class="contact-information reveal"
+                    >
+
+
+                        <div class="contact-column">
+
+                            <h3>
+                                Email
+                            </h3>
+
+
+                            <a
+                                href="mailto:zakariaabdirazak777@gmail.com"
+                            >
+                                zakariaabdirazak777@gmail.com
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="contact-column">
+
+                            <h3>
+                                Phone
+                            </h3>
+
+
+                            <a
+                                href="tel:+254757220995"
+                            >
+                                +254 757 220 995
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="contact-column">
+
+                            <h3>
+                                WhatsApp
+                            </h3>
+
+
+                            <a
+                                href="https://wa.me/254757220995"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Chat on WhatsApp
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="contact-column">
+
+                            <h3>
+                                Social
+                            </h3>
+
+
+                            <a href="#">
+                                Instagram
+                            </a>
+
+
+                            <a href="#">
+                                LinkedIn
+                            </a>
+
+
+                            <a href="#">
+                                Pinterest
+                            </a>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CONTACT FORM -->
+
+                    <form
+                        class="contact-form reveal"
+                        id="contactForm"
+                    >
+
+
+                        <div class="form-field">
+
+                            <label for="name">
+                                Name
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Your name"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <div class="form-field">
+
+                            <label for="email">
+                                Email
+                            </label>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="your@email.com"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <div class="form-field">
+
+                            <label for="phone">
+                                Phone
+                            </label>
+
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+254..."
+                            >
+
+                        </div>
+
+
+
+                        <div class="form-field">
+
+                            <label for="project">
+                                Service Required
+                            </label>
+
+
+                            <select
+                                id="project"
+                                name="project"
+                            >
+
+                                <option value="Architectural Design">
+                                    Architectural Design
+                                </option>
+
+
+                                <option value="Architectural Plans">
+                                    Architectural Plans
+                                </option>
+
+
+                                <option value="3D Modeling">
+                                    3D Modeling
+                                </option>
+
+
+                                <option value="3D Visualization">
+                                    3D Visualization
+                                </option>
+
+
+                                <option value="Interior Design">
+                                    Interior Design
+                                </option>
+
+
+                                <option value="Site Planning">
+                                    Site Planning
+                                </option>
+
+
+                                <option value="Renovation & Remodeling">
+                                    Renovation & Remodeling
+                                </option>
+
+
+                                <option value="Design Consultation">
+                                    Design Consultation
+                                </option>
+
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-field">
+
+                            <label for="message">
+                                Tell us about your project
+                            </label>
+
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder="Tell us about your project..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+
+                        <button
+                            type="submit"
+                            class="form-submit"
+                        >
+                            Send enquiry via WhatsApp →
+                        </button>
+
+
+                    </form>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <span>
+                © 2026 ZAKARIA
+            </span>
+
+
+            <span>
+                Architecture / Planning / Design
+            </span>
+
+
+            <a href="#home">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =================================================
+           MOBILE NAVIGATION
+        ================================================== */
+
+        const menuToggle =
+            document.querySelector(".menu-toggle");
+
+
+        const navLinks =
+            document.querySelector(".nav-links");
+
+
+        menuToggle.addEventListener(
+            "click",
+            () => {
+
+                const isOpen =
+                    navLinks.classList.toggle("open");
+
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    isOpen
+                );
+
+            }
+        );
+
+
+        const navigationLinks =
+            document.querySelectorAll(
+                ".nav-links a"
+            );
+
+
+        navigationLinks.forEach(
+            (link) => {
+
+                link.addEventListener(
+                    "click",
+                    () => {
+
+                        navLinks.classList.remove(
+                            "open"
+                        );
+
+
+                        menuToggle.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =================================================
+           WHATSAPP CONTACT FORM
+        ================================================== */
+
+        const contactForm =
+            document.getElementById(
+                "contactForm"
+            );
+
+
+        contactForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById(
+                        "name"
+                    ).value.trim();
+
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    ).value.trim();
+
+
+                const phone =
+                    document.getElementById(
+                        "phone"
+                    ).value.trim();
+
+
+                const project =
+                    document.getElementById(
+                        "project"
+                    ).value;
+
+
+                const message =
+                    document.getElementById(
+                        "message"
+                    ).value.trim();
+
+
+                const whatsappMessage =
+
+`Hello ZAKARIA,
+
+I would like to make an enquiry.
+
+Name: ${name}
+
+Email: ${email}
+
+Phone: ${phone || "Not provided"}
+
+Service Required: ${project}
+
+Project Details:
+${message}`;
+
+
+                const encodedMessage =
+                    encodeURIComponent(
+                        whatsappMessage
+                    );
+
+
+                /*
+                    WhatsApp number in international
+                    format without + or spaces.
+
+                    Kenya:
+                    +254 757 220 995
+
+                    WhatsApp:
+                    254757220995
+                */
+
+                const whatsappNumber =
+                    "254757220995";
+
+
+                const whatsappURL =
+                    `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+
+                window.open(
+                    whatsappURL,
+                    "_blank"
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
